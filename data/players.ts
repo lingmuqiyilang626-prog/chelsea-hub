@@ -4,7 +4,21 @@ import { cache } from "react";
 
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 
+type RosterRow = {
+  person_id: string;
+  status: "first_team" | "loan" | "departed";
+  destination: string | null;
+  checked_on: string;
+  squad_number: number | null;
+  source_url: string;
+};
+
 export type Player = {
+  status: RosterRow["status"];
+  statusLabel: string;
+  destination: string | null;
+  rosterDate: string;
+  rosterSource: string;
   slug: string;
   name: string;
   initials: string;
@@ -346,16 +360,23 @@ const loadPlayers = cache(async (): Promise<Player[]> => {
 
   const squadRoles = squadRoleData as RoleRow[];
 
-  if (squadRoles.length === 0) {
-    throw new Error("Supabase returned no public Chelsea First Team players");
-  }
+  const latest = await supabase.from("chelsea_mens_roster")
+    .select("checked_on").order("checked_on", { ascending: false }).limit(1).single();
+  throwOnSupabaseError("latest roster", latest.error);
+  if (!latest.data) throw new Error("Missing roster date");
+  const roster = await supabase.from("chelsea_mens_roster")
+    .select("person_id, status, destination, checked_on, squad_number, source_url")
+    .eq("checked_on", latest.data.checked_on).returns<RosterRow[]>();
+  throwOnSupabaseError("public roster", roster.error);
+  if (!roster.data?.length) throw new Error("Empty roster");
+  const directory = indexUniqueRows(roster.data, row => row.person_id, "roster");
 
   const squadRoleByPersonId = indexUniqueRows(
     squadRoles,
     (role) => role.person_id,
     "current squad assignment",
   );
-  const personIds = [...squadRoleByPersonId.keys()];
+  const personIds = [...directory.keys()];
 
   const [
     peopleResult,
@@ -425,7 +446,7 @@ const loadPlayers = cache(async (): Promise<Player[]> => {
     (contract) => contract.person_id,
     "current contract assignment",
   );
-  const squadNumberByPersonId = indexUniqueRows(
+  indexUniqueRows(
     squadNumbers,
     (number) => number.person_id,
     "current squad number",
@@ -462,7 +483,8 @@ const loadPlayers = cache(async (): Promise<Player[]> => {
     const profile = profileByPersonId.get(personId);
     const squadRole = squadRoleByPersonId.get(personId);
 
-    if (!person || !profile || !squadRole) {
+    const entry = directory.get(personId);
+    if (!person || !profile || !entry) {
       throw new Error(`Incomplete required public player data for ${personId}`);
     }
 
@@ -476,6 +498,11 @@ const loadPlayers = cache(async (): Promise<Player[]> => {
     const name = requireText(person.display_name, "display name", personId);
 
     return {
+      status: entry.status,
+      statusLabel: { first_team: "トップチーム", loan: "ローン中", departed: "退団済み" }[entry.status],
+      destination: entry.destination,
+      rosterDate: entry.checked_on,
+      rosterSource: entry.source_url,
       slug: requireText(person.slug, "slug", personId),
       name,
       initials: createInitials(name),
@@ -486,10 +513,10 @@ const loadPlayers = cache(async (): Promise<Player[]> => {
         personId,
       ) as PositionGroup,
       nationality: toJapaneseNationality(profile.nationality, personId),
-      squadNumber: squadNumberByPersonId.get(personId)?.squad_number ?? null,
+      squadNumber: entry.squad_number,
       dateOfBirth: profile.date_of_birth,
       heightCm: profile.height_cm,
-      joinedAt: squadRole.valid_from,
+      joinedAt: squadRole?.valid_from ?? null,
       contractUntil: contractByPersonId.get(personId)?.valid_to ?? null,
       summary: profile.summary?.trim() || null,
       squadNumberHistory: squadNumberHistoryByPersonId.get(personId) ?? [],
@@ -501,7 +528,7 @@ const loadPlayers = cache(async (): Promise<Player[]> => {
     };
   });
 
-  return players.sort((left, right) => left.slug.localeCompare(right.slug));
+  return players.sort((a, b) => (a.squadNumber ?? 100) - (b.squadNumber ?? 100) || a.slug.localeCompare(b.slug));
 });
 
 export async function getPlayers() {
