@@ -40,8 +40,10 @@ export default async function PlayersPage() {
           </p>
           <h1 className="mt-3 text-4xl font-bold sm:text-5xl">選手図鑑</h1>
           <p className="mt-5 max-w-2xl leading-7 text-slate-300">
-            Chelsea男子トップチームの登録選手{players.length}
-            名を掲載しています。カードを選ぶと詳細を確認できます。
+            チェルシー男子チームの選手図鑑。ローン中の選手や退団した選手も所属区分から探せます。
+            <br />
+            <a href="https://www.chelseafc.com/en/teams/mens-profiles" className="text-blue-300 underline">公式名簿</a>
+            {" "}確認日 {players[0]?.rosterDate}
           </p>
         </div>
 

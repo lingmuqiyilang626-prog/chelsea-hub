@@ -91,6 +91,12 @@ export default async function PlayerPage({ params }: PlayerPageProps) {
             <h1 className="mt-3 text-4xl font-bold sm:text-5xl">
               {player.name}
             </h1>
+            <p className="mt-4 font-semibold text-blue-200">
+              {player.statusLabel}{player.destination && (player.status === "loan" ? " · 貸出先 " : " · 退団時の移籍先 ") + player.destination}
+            </p>
+            <a href={player.rosterSource} className="text-sm text-slate-300 underline underline-offset-4">
+              所属区分の出典（{player.rosterDate}確認）
+            </a>
             {player.summary && (
               <p className="mt-6 leading-8 text-slate-300">{player.summary}</p>
             )}
@@ -121,12 +127,12 @@ export default async function PlayerPage({ params }: PlayerPageProps) {
                 情報確認日：{player.checkedAt}
               </p>
               <a
-                href={player.sourceUrl}
+                href={player.status === "departed" ? player.rosterSource : player.sourceUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-3 inline-flex rounded-lg bg-blue-700 px-5 py-3 font-semibold text-white transition hover:bg-blue-600 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-300"
               >
-                Chelsea FC公式プロフィール
+                {player.status === "departed" ? "Chelsea FC公式移籍情報" : "Chelsea FC公式プロフィール"}
                 <span className="sr-only">（新しいタブで開く）</span>
               </a>
             </div>
