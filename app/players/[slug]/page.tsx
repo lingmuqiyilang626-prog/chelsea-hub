@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { SquadNumberHistory } from "@/components/squad-number-history";
 import { getPlayerBySlug, getPlayerSlugs } from "@/data/players";
 
@@ -132,8 +133,66 @@ export default async function PlayerPage({ params }: PlayerPageProps) {
           </div>
         </div>
 
+        <TransferHistory slug={player.slug} />
         <SquadNumberHistory entries={player.squadNumberHistory} />
       </article>
     </main>
+  );
+}
+
+const eventLabels = {
+  arrival: "加入",
+  departure: "退団",
+  loan: "期限付き移籍",
+  academy: "育成",
+  return: "復帰",
+};
+
+type TransferEvent = {
+  sequence_no: number;
+  period_label: string;
+  event_type: keyof typeof eventLabels;
+  detail: string;
+  source_url: string;
+  checked_at: string;
+};
+
+async function TransferHistory({ slug }: { slug: string }) {
+  const { data, error } = await createServerSupabaseClient()
+    .from("player_transfer_events")
+    .select("sequence_no, period_label, event_type, detail, source_url, checked_at")
+    .eq("person_slug", slug)
+    .eq("visibility", "public")
+    .order("sequence_no")
+    .returns<TransferEvent[]>();
+
+  if (error) throw new Error("所属履歴を取得できませんでした");
+  if (!data?.length) return null;
+
+  return (
+    <section aria-labelledby="career-heading" className="mt-10 border-t border-white/10 pt-8">
+      <h2 id="career-heading" className="text-2xl font-bold">所属・移籍履歴</h2>
+      <p className="mt-2 text-sm leading-6 text-slate-300">
+        クラブが公表した主な経歴を古い順に掲載しています。時期は公式情報で確認できた範囲です。
+      </p>
+      <ol className="mt-4 divide-y divide-white/10">
+        {data.map((event) => (
+          <li key={event.sequence_no} className="grid gap-2 py-5 sm:grid-cols-[10rem_1fr]">
+            <span className="text-sm font-semibold text-blue-200">{event.period_label}</span>
+            <div>
+              <span className="text-xs font-semibold text-slate-300">{eventLabels[event.event_type]}</span>
+              <p className="mt-1 font-semibold">{event.detail}</p>
+              <p className="mt-2 text-sm text-slate-400">
+                <a href={event.source_url} className="text-blue-300 underline underline-offset-4 hover:text-white">
+                  Chelsea FC公式
+                  <span className="sr-only">（{event.detail}の出典）</span>
+                </a>
+                {" · "}確認日 <time dateTime={event.checked_at}>{event.checked_at}</time>
+              </p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
   );
 }
