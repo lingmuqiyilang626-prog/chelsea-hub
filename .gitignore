@@ -40,3 +40,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# private keys and local credentials
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
