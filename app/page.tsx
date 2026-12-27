@@ -21,7 +21,7 @@ export default async function Home() {
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-12 lg:grid-cols-[1.2fr_1fr] lg:py-16">
           <div>
             <p className="mb-5 text-xs font-bold tracking-[0.25em] text-blue-200">KEEP THE BLUE FLAG FLYING HIGH</p>
-            <h1 className="text-3xl leading-tight font-bold sm:text-5xl">チェルシーの今と<br />歴史をたどる。</h1>
+            <h1 className="text-3xl leading-tight font-bold sm:text-5xl">チェルシーを愛している。<br />実に厄介なことに。</h1>
             <form action="/search" className="mt-8 flex gap-2" role="search">
               <input type="search" name="q" aria-label="サイト内を検索" placeholder="選手・歴代主将・記録を検索" className="min-w-0 flex-1 rounded-xl border border-white/20 bg-slate-950/70 px-3 py-4" />
               <button className="rounded-xl bg-blue-600 px-5 font-bold hover:bg-blue-500">検索</button>

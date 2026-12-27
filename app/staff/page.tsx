@@ -10,6 +10,7 @@ export const metadata = pageMeta("/staff", "監督・コーチ図鑑",
 export default function StaffPage() {
   return (
     <Directory title="監督・コーチ図鑑">
+      <p className="mb-6 max-w-3xl leading-7 text-slate-200">ブリッジで監督が「長期計画」を語り始めた。こちらも紅茶をポットで頼むくらいには、腰を据えて聞くつもりだ。</p>
       <nav className="mb-8 flex flex-wrap gap-2" aria-label="シーズンと部門">
         <a className="rounded-lg bg-blue-700 px-4 py-3 text-white" href="#current">今季の指導陣</a>
         {[...coachingHistory].reverse().map(s => (

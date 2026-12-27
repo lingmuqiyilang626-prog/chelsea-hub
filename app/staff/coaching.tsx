@@ -3,6 +3,19 @@ import current from "@/data/coaching.json";
 import { coachingHistory } from "@/data/coaching-history";
 import { matches, standings, leagueDate, tableSource } from "@/data/league";
 
+const commentary: Record<string, string> = {
+  "Xabi Alonso": "レバークーゼンでリーグ無敗。これで少なくとも、最初の引き分けの翌朝に何と書かれるかは決まった。「前途多難」。",
+  "Sebas Parrilla": "U14からアロンソと組んでいる。大人を教えるほうが楽だろう、というのは大人の側の見解だ。",
+  "Alberto Encinas": "監督が替わっても仕事を続けた経験がある。西ロンドンの採用面接なら、この一行で次に進める。",
+  "Beñat Labaien": "相手を分析し、自分で采配も振るった。パブの我々との違いは、後半が始まる前に指示を出す点だ。",
+  "Calum McFarlane": "暫定監督を二度。もう「いつもの臨時の方」で通じてしまうのが、いかにも我がクラブらしい。",
+  "Ben Roberts": "GK部門を丸ごと預かる。十人が順にミスをして、十一人目だけがスロー再生される職業である。",
+  "Austin MacPhee": "相手の配置を読み、走路を設計し、キックを選ぶ。スタンドからの専門的な助言は今季も「中へ入れろ」だ。",
+  "Ismael Camenforte López": "身体づくりの専門家。クリスマスに七面鳥を詰め込む国で、リーグはその翌日に試合を詰め込む。",
+  "Bernardo Cueva": "数字を練習に持ち込む人だ。こちらの統計では、席を立ってパイを買いに行った時の得点率が群を抜く。",
+  "Willie Isa": "ラグビーリーグから選手の適応を助けに来た。まずは、肩が触れただけで芝に横たわる同僚に慣れていただきたい。"
+};
+
 const sources: Record<string, string> = current.sources;
 const linkStyle = "inline-block py-2 text-sm text-blue-200 underline underline-offset-4";
 
@@ -43,6 +56,11 @@ export function CurrentStaff() {
             <p className="mb-4 text-sm text-slate-400">{person.kana}</p>
             <p className="leading-7">{person.feature}</p>
             <p className="my-4 border-l-2 border-blue-400 pl-3 text-sm leading-6 text-slate-200">{person.achievement}</p>
+            {commentary[person.name] && (
+              <p className="mb-4 text-sm leading-7 text-slate-300">
+                <strong className="mr-2 text-blue-200">スタンド評</strong>{commentary[person.name]}
+              </p>
+            )}
             <details className="border-t border-white/10">
               <summary className="cursor-pointer py-3 font-bold">過去5シーズンの経歴</summary>
               <dl className="text-sm">
