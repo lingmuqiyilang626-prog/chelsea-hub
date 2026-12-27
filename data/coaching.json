@@ -1,0 +1,91 @@
+{
+  "checked": "2026-12-27",
+  "season": "2026/27",
+  "sources": {
+    "陣容・役職": "https://trainingground.guru/chelsea-confirm-macphee-as-set-piece-coach-as-alonso-names-staff/",
+    "監督就任": "https://www.chelseafc.com/en/news/article/xabi-alonso-appointed-chelsea-manager",
+    "布陣": "https://www.chelseafc.com/en/news/article/fpl-2026-27-xabi-alonsos-impact",
+    "レバークーゼン": "https://www.bayer04.de/es-es/news/bayer04/despedida-en-compania-de-los-empleados-alonso-y-el-equipo-tecnico-dicen-danke",
+    "育成年代": "https://www.bayer04.de/en-us/news/bayer04/assistant-coach-alberto-encinas-joins-from-barcelona",
+    "フィジカル": "https://www.bayer04.de/en-us/news/bayer04/camenforte-lopez-and-mueller-join-werkself-coaching-staff",
+    "育成からトップへ": "https://www.chelseafc.com/en/news/article/mcfarlane-shares-his-journey-to-the-chelsea-dugout",
+    "分析歴": "https://benatlabaien.com/benat-labaien-ficha-por-el-al-wakrah-de-catar/",
+    "セットプレー": "https://www.chelseafc.com/en/news/article/xabi-alonso-on-chelseas-set-piece-progress",
+    "GK指導": "https://www.chelseafc.com/en/news/article/introducing-graham-potters-chelsea-backroom-staff",
+    "戦術統計": "https://www.brentfordfc.com/en/news/bees-appoint-tactical-statistician-512724",
+    "競技歴": "https://www.wiganwarriors.com/news/2025/january/23/willie-isa-to-leave",
+    "2025/26体制": "https://www.chelseafc.com/en/news/article/liam-rosenior-chelsea-backroom-staff-confirmed"
+  },
+  "members": [
+    {
+      "name": "Xabi Alonso", "kana": "シャビ・アロンソ", "role": "監督",
+      "feature": "開幕前の最後の3試合で3バックを採用。セットプレーでは得点が出る前から準備の質を評価し、分析と反復を重視した。",
+      "achievement": "レバークーゼンをクラブ初のブンデスリーガ優勝に導き、レアル・マドリードを経て2026年7月に就任。",
+      "history": ["レアル・ソシエダB監督", "10月にレバークーゼン監督就任", "レバークーゼンでドイツ国内二冠", "レバークーゼン監督、シーズン終了時に退任", "レアル・マドリード監督を経験"],
+      "links": ["監督就任", "布陣", "レバークーゼン", "セットプレー"]
+    },
+    {
+      "name": "Sebas Parrilla", "kana": "セバス・パリージャ", "role": "アシスタントコーチ",
+      "feature": "レアル・マドリードの育成組織で17年以上にわたり指導。アロンソがU14を率いた2018年から、育成とトップの両方で組んできた。",
+      "achievement": "スペインのBチームからドイツへ同行。レバークーゼンの国内二冠をコーチとして支えた。",
+      "history": ["レアル・ソシエダBでアロンソを補佐", "秋にレバークーゼンへ移籍", "レバークーゼンで国内二冠", "レバークーゼンのアシスタント", "レアル・マドリードで監督を補佐"],
+      "links": ["レバークーゼン", "陣容・役職"]
+    },
+    {
+      "name": "Alberto Encinas", "kana": "アルベルト・エンシナス", "role": "アシスタントコーチ",
+      "feature": "バルセロナU19での指導経験を持つ。レバークーゼンにはアロンソより先に入り、監督交代をまたいで指導に携わった。",
+      "achievement": "レバークーゼンの国内二冠を支え、マドリード、ロンドンとアロンソのチームに参加。",
+      "history": ["バルセロナからレバークーゼンへ", "レバークーゼンでアロンソ体制に合流", "レバークーゼンで国内二冠", "レバークーゼンのアシスタント", "レアル・マドリードの指導陣"],
+      "links": ["育成年代", "レバークーゼン"]
+    },
+    {
+      "name": "Beñat Labaien", "kana": "ベニャート・ラバイン", "role": "アシスタントコーチ",
+      "feature": "対戦分析を率いた経験と、監督として試合中の判断を担った経験を併せ持つ。日本では徳島ヴォルティスを指揮した。",
+      "achievement": "レアル・ソシエダで分析部門の責任者を務め、カタールでは第2監督として指導した。",
+      "history": ["レアル・ソシエダ分析責任者（2022年まで）", "2023年1月に徳島監督就任", "2023年8月まで徳島を指揮", "アル・ワクラのアシスタントに就任", "レアル・マドリードでアロンソと合流"],
+      "links": ["分析歴", "陣容・役職"]
+    },
+    {
+      "name": "Calum McFarlane", "kana": "カラム・マクファーレン", "role": "アシスタントコーチ",
+      "feature": "アカデミーで年代別の指導を重ねた育成出身のコーチ。チェルシーではU21とトップチームの両方を指揮した。",
+      "achievement": "2025/26に2度の暫定指揮を担当。2度目にはFAカップ決勝に進出。",
+      "history": ["マンチェスター・シティ育成部門", "マンチェスター・シティ育成部門", "サウサンプトン育成部門", "サウサンプトンでU18・U21の指導を経験", "チェルシーU21からトップへ、暫定監督を2度担当"],
+      "links": ["育成からトップへ", "2025/26体制"]
+    },
+    {
+      "name": "Ben Roberts", "kana": "ベン・ロバーツ", "role": "グローバルGK部門責任者・GKコーチ",
+      "feature": "自身もプロのGKとしてプレー。トップチームでの実技指導と、クラブを横断するGK部門の統括を兼ねる。",
+      "achievement": "ブライトンから2022年に加入。複数の監督体制にわたりGK部門を担当してきた。",
+      "history": ["ブライトンGKコーチ", "ポッターとチェルシーに加入", "チェルシーGK部門", "チェルシーGK部門", "グローバルGK部門とトップの指導を兼務"],
+      "links": ["GK指導", "2025/26体制"]
+    },
+    {
+      "name": "Austin MacPhee", "kana": "オースティン・マクフィー", "role": "セットプレーコーチ",
+      "feature": "相手の守り方を分析してキックや動き出しを設計する専門職。クラブと代表の双方で指導経験がある。",
+      "achievement": "アストン・ヴィラ初の専任セットプレーコーチとして5季を担当。チェルシー加入後も監督が準備の細かさを評価。",
+      "history": ["アストン・ヴィラで専任担当に就任", "アストン・ヴィラ", "アストン・ヴィラ", "ヴィラとポルトガル代表を兼務", "アストン・ヴィラで欧州リーグ優勝"],
+      "links": ["セットプレー", "陣容・役職"]
+    },
+    {
+      "name": "Ismael Camenforte López", "kana": "イスマエル・カメンフォルテ・ロペス", "role": "フィジカルコーチ",
+      "feature": "練習方法の設計と身体づくりを専門とする。バルセロナ、ニューヨーク・シティ、デンマーク代表での経験を持つ。",
+      "achievement": "レバークーゼンの育成部門からトップに昇格し、国内二冠のシーズンにフィジカル面を担った。",
+      "history": ["レバークーゼン育成部門で練習方法を担当", "トップのフィジカルコーチに昇格", "レバークーゼンで国内二冠", "レバークーゼンのフィジカル担当", "レアル・マドリードの指導陣"],
+      "links": ["フィジカル", "レバークーゼン"]
+    },
+    {
+      "name": "Bernardo Cueva", "kana": "ベルナルド・クエバ", "role": "テクニカルアナリスト",
+      "feature": "戦術統計とセットプレー指導を経験。分析した内容を練習に落とし込む役割を担ってきた。",
+      "achievement": "ブレントフォードでの戦術分析を経て2024年に加入。セットプレー部門を率いた後、今季は技術分析へ担当変更。",
+      "history": ["ブレントフォード戦術分析", "ブレントフォード戦術分析", "ブレントフォードからチェルシーへ", "チェルシーでセットプレー担当、欧州と世界で優勝", "チェルシーのセットプレー部門を統括"],
+      "links": ["戦術統計", "2025/26体制", "陣容・役職"]
+    },
+    {
+      "name": "Willie Isa", "kana": "ウィリー・イサ", "role": "選手支援・育成担当",
+      "feature": "ラグビーリーグから転身し、選手の成長やチームへの適応を支える。戦術指導とは異なる立場から選手に関わる。",
+      "achievement": "ウィガンで9年間プレーし、スーパーリーグを3度制覇。2025年2月からチェルシーの選手支援に携わる。",
+      "history": ["ウィガン・ウォリアーズ選手", "ウィガン・ウォリアーズ選手", "ウィガン・ウォリアーズ選手", "2025年1月に現役引退、2月にチェルシー加入", "チェルシー選手支援・育成担当"],
+      "links": ["競技歴", "陣容・役職"]
+    }
+  ]
+}

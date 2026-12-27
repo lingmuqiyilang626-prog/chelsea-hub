@@ -2,12 +2,6 @@ const u18 = "https://www.chelseafc.com/en/news/article/under-18s-fixtures-for-20
 
 export const staff = [
   {
-    name: "Xabi Alonso", kana: "シャビ・アロンソ",
-    team: "男子トップチーム", role: "監督",
-    note: "2026年7月1日に男子トップチームの監督に就任。",
-    source: "https://www.chelseafc.com/en/teams/profile/xabi-alonso",
-  },
-  {
     name: "Harry Hudson", kana: "ハリー・ハドソン",
     team: "Cobham Next Gen", role: "ヘッドコーチ",
     note: "2026/27シーズンから共通の名称で活動するU21とU19を指揮。",

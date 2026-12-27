@@ -1,18 +1,26 @@
+import { CurrentStaff, History } from "./coaching";
+import { coachingHistory } from "@/data/coaching-history";
 import { pageMeta } from "@/lib/seo";
 import { Directory } from "@/components/directory";
 import { staff } from "@/data/staff";
 
-export const metadata = pageMeta("/staff", "スタッフ図鑑",
-  "チェルシーの男子トップチームと育成部門で指揮を執るスタッフの役職と公式情報。");
+export const metadata = pageMeta("/staff", "監督・コーチ図鑑",
+  "チェルシー男子トップチームの指導陣の特徴、経歴、実績を紹介。過去5季の監督交代やコーチ陣、今季のチーム成績も掲載。");
 
 export default function StaffPage() {
   return (
-    <Directory title="スタッフ図鑑">
-      <p className="leading-7 text-slate-300">
-        2026/27シーズンの男子トップチーム・育成部門から{staff.length}名を掲載。
-        役職は各公式発表時点のものです。
-      </p>
-      <p className="mt-2 text-sm text-slate-400">公式情報の確認日 2026年12月27日</p>
+    <Directory title="監督・コーチ図鑑">
+      <nav className="mb-8 flex flex-wrap gap-2" aria-label="シーズンと部門">
+        <a className="rounded-lg bg-blue-700 px-4 py-3 text-white" href="#current">今季の指導陣</a>
+        {[...coachingHistory].reverse().map(s => (
+          <a className="rounded-lg bg-white/10 px-3 py-3" href={"#season-" + s.year.slice(0, 4)} key={s.year}>{s.year}</a>
+        ))}
+        <a className="rounded-lg bg-white/10 px-3 py-3" href="#academy">育成部門</a>
+      </nav>
+      <CurrentStaff />
+      <History />
+      <h2 className="text-2xl font-bold" id="academy">育成部門</h2>
+      <p className="mt-2 text-sm text-slate-300">2026/27シーズン各公式発表時点 · 2026年12月27日確認</p>
       <div className="mt-8 grid gap-5 md:grid-cols-2">
         {staff.map(person => (
           <article id={person.name.replaceAll(" ", "-")} className="flex flex-col rounded-2xl border border-white/10 bg-white/5 p-6" key={person.name}>

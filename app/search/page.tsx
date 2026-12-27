@@ -1,3 +1,5 @@
+import coaching from "@/data/coaching.json";
+import { coachingHistory } from "@/data/coaching-history";
 import { matches, stats } from "@/data/league";
 import { pageMeta } from "@/lib/seo";
 import { Directory } from "@/components/directory";
@@ -39,6 +41,15 @@ export default async function SearchPage() {
     add("主将", name, kana + " · " + story, "/captains#" + name.replaceAll(" ", "-"));
   for (const [year, name, kana, story] of managers)
     add("監督", name, [kana, year, story].join(" · "), "/managers#" + name.replaceAll(" ", "-"));
+  for (const p of coaching.members)
+    add("スタッフ", p.name, [p.kana, p.role, p.feature, p.achievement].join(" · "), "/staff#" + p.name.replaceAll(" ", "-"));
+  for (const s of coachingHistory) {
+    const href = "/staff#season-" + s.year.slice(0, 4);
+    for (const [name, english, period, note] of s.managers)
+      add("スタッフ", name, [s.year, english, period, note].join(" · "), href);
+    for (const [name, note] of s.coaches)
+      add("スタッフ", name, s.year + " · " + note, href);
+  }
   for (const p of staff)
     add("スタッフ", p.name, [p.kana, p.role, p.team, p.note].join(" · "), "/staff#" + p.name.replaceAll(" ", "-"));
   for (const [date, opponent, venue, info] of matches)
