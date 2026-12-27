@@ -24,3 +24,60 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+:root { color-scheme: dark; }
+:root[data-theme="light"] { color-scheme: light; }
+.theme-button .moon, [data-theme="light"] .theme-button .sun { display: none; }
+[data-theme="light"] .theme-button .moon { display: inline; }
+button:not(:disabled), select { cursor: pointer; }
+:focus-visible { outline: 3px solid #61aaff; outline-offset: 3px; }
+.skip { position: fixed; top: -10rem; left: 1rem; z-index: 10; background: #1234ac; color: white; padding: 1rem; }
+.skip:focus { top: .5rem; }
+main { overflow-wrap: anywhere; }
+main :target { scroll-margin-top: 1rem; outline: 2px solid #508ff6; outline-offset: 3px; }
+main h1 { letter-spacing: -.025em; text-wrap: balance; }
+main a, main button { transition: background-color .15s, border-color .15s, color .15s; }
+header nav a:hover { text-decoration: underline; text-underline-offset: .3em; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+}
+
+/* Keep blue presentation panels and the pitch on a dark palette. */
+[data-theme="light"] :is(main, footer, dialog) {
+  --color-slate-950: #f2f6fc;
+  --color-slate-900: #fff;
+  --color-slate-800: #e1eaf6;
+  --color-slate-500: #52627a;
+  --color-slate-400: #485c78;
+  --color-slate-300: #394e6a;
+  --color-slate-200: #243c5d;
+  --color-blue-200: #153e98;
+  --color-blue-300: #1749ac;
+  --color-blue-400: #1857bd;
+  --color-amber-200: #8d5000;
+  --color-amber-300: #a75a00;
+  --color-white: #102447;
+  color: #102447;
+}
+[data-theme="light"] :is(.hero, #stadium, [aria-label="ピッチ"], [class*="bg-[radial-gradient"], [class*="from-slate-700"]) {
+  --color-slate-950: #020617;
+  --color-slate-900: #0f172a;
+  --color-slate-800: #1e293b;
+  --color-slate-300: #cbd5e1;
+  --color-blue-200: #bfdbfe;
+  --color-blue-950: #172554;
+  --color-white: #fff;
+  color: white;
+  color-scheme: dark;
+}
+[data-theme="light"] :is(.bg-blue-600,.bg-blue-700,.bg-blue-900,.bg-blue-950,button[aria-pressed="true"]):not([aria-label*="お気に入り"]) {
+  color: white;
+  --color-blue-300: #bfdbfe;
+}
+[data-theme="light"] main :is(article,li,a,div,section).bg-white\/5:not(.hero *) {
+  background-color: #fff;
+  box-shadow: 0 3px 14px #11285508;
+}
+[data-theme="light"] main a.hover\:bg-blue-950:hover { background-color: #e9f2ff; }
+[data-theme="light"] main .hover\:text-blue-200:hover { text-decoration: underline; }
+[data-theme="light"] dialog::backdrop { background: #04132eb3; }

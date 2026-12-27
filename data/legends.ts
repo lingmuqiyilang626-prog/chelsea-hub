@@ -1,0 +1,15 @@
+export const legends = [
+  ["Petr Čech", "ペトル・チェフ", "GK", 494, "228試合で無失点を記録。ピーター・ボネッティのクラブ記録を更新した。", "news/article/chelseas-team-of-120-goalkeeper-petr-cech"],
+  ["John Terry", "ジョン・テリー", "DF", 717, "14歳で加入。守備の中心としてチームを率い、通算67得点も挙げた。", "news/article/chelseas-team-of-120-centre-back-john-terry"],
+  ["Frank Lampard", "フランク・ランパード", "MF", 648, "中盤から得点を重ね、13シーズンでクラブ歴代最多の211得点を記録した。", "news/article/super-frank-coming-soon"],
+  ["Eden Hazard", "エデン・アザール", "FW", 352, "2012年にリールから加入。ドリブルで相手守備を崩し、110得点を挙げた。", "eden-hazard"],
+  ["Gianfranco Zola", "ジャンフランコ・ゾラ", "FW", 312, "1996年から2003年までに80得点。FAカップを2度制し、欧州でもタイトルを獲得した。", "news/article/legends-of-europe-ticket-details-confirmed-as-zola-joins-the-team"],
+  ["Didier Drogba", "ディディエ・ドログバ", "FW", 381, "通算164得点。プレミアリーグで2度の得点王に輝いたセンターフォワード。", "didier-drogba"],
+  ["Peter Bonetti", "ピーター・ボネッティ", "GK", 729, "約20年にわたりゴールを守り、ロン・ハリスらと守備陣を支えた。", "news/article/petr-cech-and-ron-harris-pay-tribute-to-peter-bonetti"],
+  ["Ron Harris", "ロン・ハリス", "DF", 795, "クラブ歴代最多出場を誇るディフェンダー。1970年のFAカップ初優勝時の主将。", "ron-harris"],
+  ["Ashley Cole", "アシュリー・コール", "DF", 338, "左サイドバックとして2010年のリーグとFAカップの二冠に貢献した。", "news/article/ashley-cole-inducted-into-premier-league-hall-of-fame"],
+  ["César Azpilicueta", "セサル・アスピリクエタ", "DF", 508, "2012年から2023年まで在籍し、主将としてもチームを率いた。", "news/article/chelsea-legend-cesar-azpilicueta-announces-retirement"],
+  ["Dennis Wise", "デニス・ワイズ", "MF", 445, "中盤のリーダー。主将として1997年と2000年にFAカップを掲げた。", "news/article/line-of-duty--rank-chelsea-s-leading-appearance-makers"],
+  ["N’Golo Kanté", "エンゴロ・カンテ", "MF", 269, "7シーズンで13得点。中盤でボールを奪い、国内リーグと欧州の頂点に立った。", "ngolo-kante"],
+  ["Bobby Tambling", "ボビー・タンブリング", "FW", 370, "育成組織からトップへ進み、1960年代の攻撃を支えた。通算202得点。", "news/article/chelsea-fcs-all-time-record-goalscorers"],
+] as const;

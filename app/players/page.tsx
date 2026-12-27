@@ -1,32 +1,19 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 
 import { PlayerCatalog } from "@/components/player-catalog";
 import { getPlayers } from "@/data/players";
 
-export const metadata: Metadata = {
-  title: "選手図鑑",
-  description: "Chelsea Hubに掲載している選手の一覧です。",
-};
+export const metadata = pageMeta("/players", "選手図鑑",
+  "チェルシー男子チームの選手を名前・背番号・移籍先から検索。ローン中や退団した選手もポジション別に探せます。");
 
 export default async function PlayersPage() {
   const players = await getPlayers();
 
   return (
     <main className="min-h-screen bg-slate-950 text-white">
-      <header className="border-b border-white/10 bg-[#001489]">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
-          <Link
-            href="/"
-            className="text-xl font-bold tracking-wide focus-visible:rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-200"
-          >
-            Chelsea Hub
-          </Link>
-          <span className="text-sm text-blue-100">Players</span>
-        </div>
-      </header>
 
-      <section className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
+      <section className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-20">
         <Link
           href="/"
           className="text-sm font-semibold text-blue-300 hover:text-blue-200 focus-visible:rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-300"
@@ -34,11 +21,11 @@ export default async function PlayersPage() {
           ← トップへ戻る
         </Link>
 
-        <div className="mt-8">
+        <div className="mt-4 sm:mt-8">
           <p className="font-semibold tracking-widest text-blue-400">
             PLAYER DIRECTORY
           </p>
-          <h1 className="mt-3 text-4xl font-bold sm:text-5xl">選手図鑑</h1>
+          <h1 className="mt-3 text-3xl font-bold sm:text-5xl">選手図鑑</h1>
           <p className="mt-5 max-w-2xl leading-7 text-slate-300">
             チェルシー男子チームの選手図鑑。ローン中の選手や退団した選手も所属区分から探せます。
             <br />

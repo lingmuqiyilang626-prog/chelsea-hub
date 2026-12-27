@@ -1,3 +1,5 @@
+import { origin } from "@/lib/seo";
+import { SiteHeader } from "@/components/site-header";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
@@ -13,10 +15,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: {
-    default: "Chelsea Hub",
-    template: "%s | Chelsea Hub",
-  },
+  appleWebApp: { capable: true, title: "Chelsea Hub", statusBarStyle: "default" },
+  metadataBase: new URL(origin),
+  title: "Chelsea Hub",
   description: "チェルシーFCの選手やクラブ情報を紹介するファンデータベース。",
 };
 
@@ -27,10 +28,16 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="ja"
+      lang="ja" suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: `try{if(localStorage.getItem("chelsea-hub:theme")==="light")document.documentElement.dataset.theme="light"}catch{}` }} />
+      </head>
       <body className="min-h-full flex flex-col">
+        <a className="skip" href="#content">本文へ移動</a>
+        <SiteHeader />
+        <div id="content" tabIndex={-1} />
         {children}
         <footer className="border-t border-white/10 bg-slate-950 px-6 py-8 text-slate-400">
           <div className="mx-auto max-w-6xl space-y-2 text-sm leading-6">

@@ -1,8 +1,11 @@
+import { PlayerPortrait } from "@/components/player-portrait";
+import { pageMeta } from "@/lib/seo";
+import { ProfileFavorite } from "@/components/favorites";
+import { CatalogBackLink } from "@/components/catalog-navigation";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { createServerSupabaseClient } from "@/lib/supabase/server";
+import { getTransfers, eventLabels } from "@/data/transfers";
 import { SquadNumberHistory } from "@/components/squad-number-history";
 import { getPlayerBySlug, getPlayerSlugs } from "@/data/players";
 
@@ -25,10 +28,8 @@ export async function generateMetadata({
     return { title: "選手が見つかりません" };
   }
 
-  return {
-    title: player.name,
-    description: player.summary ?? `${player.name}の選手プロフィールです。`,
-  };
+  return pageMeta(`/players/${slug}`, player.name,
+    player.summary || `${player.name}の選手プロフィール。所属区分、ポジション、背番号などを確認できます。`);
 }
 
 export default async function PlayerPage({ params }: PlayerPageProps) {
@@ -54,34 +55,13 @@ export default async function PlayerPage({ params }: PlayerPageProps) {
 
   return (
     <main className="min-h-screen bg-slate-950 text-white">
-      <header className="border-b border-white/10 bg-[#001489]">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
-          <Link
-            href="/"
-            className="text-xl font-bold tracking-wide focus-visible:rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-200"
-          >
-            Chelsea Hub
-          </Link>
-          <span className="text-sm text-blue-100">Player Profile</span>
-        </div>
-      </header>
 
       <article className="mx-auto max-w-5xl px-6 py-12 sm:py-16">
-        <Link
-          href="/players"
-          className="text-sm font-semibold text-blue-300 hover:text-blue-200 focus-visible:rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-300"
-        >
-          ← 選手一覧へ戻る
-        </Link>
+        <CatalogBackLink />
 
         <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
-          <div className="flex min-h-72 items-center justify-center rounded-3xl border border-white/10 bg-[radial-gradient(circle_at_top_right,_#2563eb,_#001489_48%,_#020617)] sm:min-h-96">
-            <span
-              aria-hidden="true"
-              className="text-8xl font-black tracking-tight text-white/90 sm:text-9xl"
-            >
-              {player.initials}
-            </span>
+          <div className="relative flex overflow-hidden min-h-72 items-center justify-center rounded-3xl border border-white/10 bg-[radial-gradient(circle_at_top_right,_#2563eb,_#001489_48%,_#020617)] sm:min-h-96">
+            <PlayerPortrait slug={player.slug} initials={player.initials} large />
           </div>
 
           <div className="rounded-3xl border border-white/10 bg-white/5 p-7 sm:p-9">
@@ -91,6 +71,7 @@ export default async function PlayerPage({ params }: PlayerPageProps) {
             <h1 className="mt-3 text-4xl font-bold sm:text-5xl">
               {player.name}
             </h1>
+            <ProfileFavorite slug={player.slug} name={player.name} />
             <p className="mt-4 font-semibold text-blue-200">
               {player.statusLabel}{player.destination && (player.status === "loan" ? " · 貸出先 " : " · 退団時の移籍先 ") + player.destination}
             </p>
@@ -146,33 +127,8 @@ export default async function PlayerPage({ params }: PlayerPageProps) {
   );
 }
 
-const eventLabels = {
-  arrival: "加入",
-  departure: "退団",
-  loan: "期限付き移籍",
-  academy: "育成",
-  return: "復帰",
-};
-
-type TransferEvent = {
-  sequence_no: number;
-  period_label: string;
-  event_type: keyof typeof eventLabels;
-  detail: string;
-  source_url: string;
-  checked_at: string;
-};
-
 async function TransferHistory({ slug }: { slug: string }) {
-  const { data, error } = await createServerSupabaseClient()
-    .from("player_transfer_events")
-    .select("sequence_no, period_label, event_type, detail, source_url, checked_at")
-    .eq("person_slug", slug)
-    .eq("visibility", "public")
-    .order("sequence_no")
-    .returns<TransferEvent[]>();
-
-  if (error) throw new Error("所属履歴を取得できませんでした");
+  const data = (await getTransfers()).filter(event => event.person_slug === slug);
   if (!data?.length) return null;
 
   return (
@@ -181,9 +137,9 @@ async function TransferHistory({ slug }: { slug: string }) {
       <p className="mt-2 text-sm leading-6 text-slate-300">
         クラブが公表した主な経歴を古い順に掲載しています。時期は公式情報で確認できた範囲です。
       </p>
-      <ol className="mt-4 divide-y divide-white/10">
+      <ol className="mt-6 ml-2 border-l border-blue-400/60">
         {data.map((event) => (
-          <li key={event.sequence_no} className="grid gap-2 py-5 sm:grid-cols-[10rem_1fr]">
+          <li key={event.sequence_no} className="relative grid gap-2 pb-7 pl-6 before:absolute before:top-1 before:-left-1.5 before:size-3 before:rounded-full before:bg-blue-400 sm:grid-cols-[10rem_1fr]">
             <span className="text-sm font-semibold text-blue-200">{event.period_label}</span>
             <div>
               <span className="text-xs font-semibold text-slate-300">{eventLabels[event.event_type]}</span>

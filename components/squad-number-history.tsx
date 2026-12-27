@@ -16,7 +16,7 @@ function previousDateOnly(value: string) {
   return date.toISOString().slice(0, 10);
 }
 
-function formatPeriod(entry: SquadNumberHistoryEntry) {
+export function formatPeriod(entry: SquadNumberHistoryEntry) {
   const start = formatDateOnly(entry.validFrom);
   const end = entry.validTo
     ? formatDateOnly(previousDateOnly(entry.validTo))
