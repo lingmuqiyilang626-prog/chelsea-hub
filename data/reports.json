@@ -542,5 +542,37 @@
       "Yellow cards": [2, 3],
       "Red cards": [0, 0]
     }
+  },
+  "2026-12-30": {
+    "opponent": "Ipswich Town",
+    "venue": "A",
+    "score": "0–4",
+    "source": "https://www.skysports.com/football/ipswich-vs-chelsea/stats/8988926550861335232",
+    "checked": "2026-12-31",
+    "review": "22本打って枠内13本、うち4本がゴール。年末の大掃除でいちばん感心したのは、相手をシュート4本、得点期待値0.15に抑えた守備だ。こちらのキーパーまで仕事納めを一日早めていいとは聞いていなかった。",
+    "stats": {
+      "Possession": [34.3, 65.7],
+      "Expected goals (xG)": [0.15, 1.51],
+      "xG open play": [0.15, 1],
+      "xG set play": [0, 0.51],
+      "xG on target (xGOT)": [0.07, 2.71],
+      "Shots": [4, 22],
+      "Shots on target": [1, 13],
+      "Big chances missed": [0, 2],
+      "Touches opp. box": [10, 46],
+      "Corners": [1, 8],
+      "Caught offside": [5, 1],
+      "Attempted passes": [329, 619],
+      "Accurate passes": [264, 564],
+      "Passing accuracy": [80.2, 91.1],
+      "Chances created": [3, 14],
+      "Goalkeeper saves": [9, 1],
+      "Interceptions": [9, 8],
+      "Clearances": [29, 16],
+      "Duels won": [41, 45],
+      "Fouls conceded": [10, 8],
+      "Yellow cards": [2, 2],
+      "Red cards": [0, 0]
+    }
   }
 }
