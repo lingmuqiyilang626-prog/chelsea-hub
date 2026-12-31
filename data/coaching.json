@@ -1,7 +1,8 @@
 {
-  "checked": "2026-12-27",
+  "checked": "2027-01-01",
   "season": "2026/27",
   "sources": {
+    "イプスウィッチ戦の狙い": "https://www.chelseafc.com/en/news/article/alonso-chelseas-set-piece-work-is-paying-off",
     "陣容・役職": "https://trainingground.guru/chelsea-confirm-macphee-as-set-piece-coach-as-alonso-names-staff/",
     "監督就任": "https://www.chelseafc.com/en/news/article/xabi-alonso-appointed-chelsea-manager",
     "布陣": "https://www.chelseafc.com/en/news/article/fpl-2026-27-xabi-alonsos-impact",
@@ -19,10 +20,10 @@
   "members": [
     {
       "name": "Xabi Alonso", "kana": "シャビ・アロンソ", "role": "監督",
-      "feature": "開幕前の最後の3試合で3バックを採用。セットプレーでは得点が出る前から準備の質を評価し、分析と反復を重視した。",
+      "feature": "開幕前の最後の3試合で3バックを採用。セットプレーでは得点が出る前から準備の質を評価し、分析と反復を重視した。12月30日のイプスウィッチ戦では4得点のうち3点がセットプレーから生まれた。アロンソは特に、エヴァートン戦でも試した形からカイセドがペナルティーエリア外でボレーを決めた2点目を評価した。",
       "achievement": "レバークーゼンをクラブ初のブンデスリーガ優勝に導き、レアル・マドリードを経て2026年7月に就任。",
       "history": ["レアル・ソシエダB監督", "10月にレバークーゼン監督就任", "レバークーゼンでドイツ国内二冠", "レバークーゼン監督、シーズン終了時に退任", "レアル・マドリード監督を経験"],
-      "links": ["監督就任", "布陣", "レバークーゼン", "セットプレー"]
+      "links": ["監督就任", "布陣", "レバークーゼン", "セットプレー", "イプスウィッチ戦の狙い"]
     },
     {
       "name": "Sebas Parrilla", "kana": "セバス・パリージャ", "role": "アシスタントコーチ",

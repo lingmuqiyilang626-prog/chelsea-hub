@@ -1,8 +1,8 @@
 {
   "leagueDate": "2026年12月30日 22:09（英国時間）",
   "matchesDate": "2026-12-31",
-  "statsDate": "2026-12-28",
-  "statsPlayed": 17,
+  "statsDate": "2027-01-01",
+  "statsPlayed": 18,
   "standings": [
     ["Arsenal", 18, 12, 5, 1, 31, 16, 15, 41],
     ["Manchester City", 18, 10, 5, 3, 34, 22, 12, 35],
@@ -66,15 +66,15 @@
     ["2027-05-30", "Brentford", "H", null]
   ],
   "stats": [
-    ["joao-pedro", 8, 614, 8, 3],
-    ["morgan-rogers", 17, 1510, 6, 3],
-    ["cole-palmer", 17, 1437, 4, 4],
+    ["joao-pedro", 9, 625, 9, 3],
+    ["morgan-rogers", 18, 1600, 7, 4],
+    ["cole-palmer", 18, 1516, 4, 4],
     ["emmanuel-emegha", 6, 257, 4, 0],
-    ["pedro-neto", 17, 1297, 3, 5],
-    ["jordan-henderson", 10, 774, 2, 1],
-    ["levi-colwill", 15, 1231, 2, 0],
+    ["moises-caicedo", 14, 1053, 3, 1],
+    ["pedro-neto", 18, 1380, 3, 5],
+    ["jordan-henderson", 11, 781, 2, 1],
+    ["levi-colwill", 16, 1321, 2, 0],
     ["estevao", 13, 389, 2, 0],
-    ["moises-caicedo", 13, 970, 1, 1],
-    ["romeo-lavia", 15, 971, 1, 1]
+    ["romeo-lavia", 16, 1061, 1, 2]
   ]
 }
