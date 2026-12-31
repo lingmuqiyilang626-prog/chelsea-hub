@@ -125,7 +125,7 @@ DB変更と初期公開データは`supabase/migrations`で管理します。適
 
 ## 写真とクラブエンブレムについて
 
-現在は、肖像権、著作権、商標権など第三者の権利を尊重し、利用条件が明確でない選手写真やChelsea FCのクラブエンブレムを使用していません。選手画像の代わりに氏名のイニシャルを表示しています。
+選手写真は利用条件を確認した Wikimedia Commons の画像を使用し、詳細ページに出典と利用条件を表示します。クラブエンブレムは使用していません。
 
 ## 今後の予定
 
@@ -154,7 +154,7 @@ MIT Licenseは、このリポジトリ内の自作ソースコードにのみ適
 
 ## 選手写真
 
-利用許可のある画像を `public/players/` に置き、`components/player-portrait.tsx` の photos に選手slugをキーとして file（ファイル名）と credit（クレジット）を登録します。未登録または読み込み失敗時はイニシャルを表示します。
+`data/portraits.json` に選手slugごとに Commons の原画像パス（file）、撮影者（author）、ライセンス（license）、原画像の幅（width）を登録します。新しいライセンスは `components/player-portrait.tsx` にリンクを追加してください。未登録または読み込み失敗時はイニシャルを表示します。
 
 ## iPhoneでの利用
 
