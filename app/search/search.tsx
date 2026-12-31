@@ -1,14 +1,10 @@
 "use client";
 
+import { normalize } from "@/lib/search";
 import Link from "next/link";
 import { replaceFilters, useCatalogSearch } from "@/components/catalog-navigation";
 
 export type Result = { name: string; category: string; detail: string; href: string };
-
-function normalize(text: string) {
-  return text.normalize("NFKC").toLowerCase().normalize("NFD")
-    .replace(/[\u0300-\u036f’'・]/g, "").replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 96));
-}
 
 export function Search({ results }: { results: Result[] }) {
   const params = new URLSearchParams(useCatalogSearch());

@@ -1,3 +1,4 @@
+import { playerKana } from "@/data/player-kana";
 import coaching from "@/data/coaching.json";
 import { coachingHistory } from "@/data/coaching-history";
 import { matches, stats } from "@/data/league";
@@ -33,7 +34,7 @@ export default async function SearchPage() {
     for (const [name, href, detail] of items) add("ページ", name, detail, href);
   }
   for (const p of players) {
-    add("選手", p.name, [p.squadNumber && "#" + p.squadNumber, p.position, p.nationality, p.statusLabel, p.destination].filter(Boolean).join(" · "), "/players/" + p.slug);
+    add("選手", p.name, [playerKana[p.slug], p.squadNumber && "#" + p.squadNumber, p.position, p.nationality, p.statusLabel, p.destination].filter(Boolean).join(" · "), "/players/" + p.slug);
   }
   for (const [name, kana, role, , bio] of legends)
     add("歴代選手", name, kana + " · " + role + " · " + bio, "/legends#" + name.replaceAll(" ", "-"));

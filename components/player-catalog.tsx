@@ -1,5 +1,7 @@
 "use client";
 
+import { normalize } from "@/lib/search";
+import { playerKana } from "@/data/player-kana";
 import Link from "next/link";
 import { replaceFilters, useCatalogSearch } from "@/components/catalog-navigation";
 import { FavoriteButton, useFavorites } from "@/components/favorites";
@@ -30,10 +32,6 @@ const positionFilters: Array<{ label: string; value: PositionFilter }> = [
   { label: "FW", value: "forward" },
 ];
 
-function normalizeSearchText(value: string) {
-  return value.trim().replace(/\s+/g, " ").toLocaleLowerCase();
-}
-
 export function PlayerCatalog({ players }: PlayerCatalogProps) {
   const params = new URLSearchParams(useCatalogSearch());
   const favorites = useFavorites();
@@ -53,13 +51,15 @@ export function PlayerCatalog({ players }: PlayerCatalogProps) {
   if (sort) filters.set("sort", sort);
   const search = filters.size ? `?${filters}` : "";
 
-  const normalizedQuery = normalizeSearchText(query);
+  const normalizedQuery = normalize(query).trim();
 
+  const words = normalizedQuery.split(/\s+/).filter(Boolean);
   const filteredPlayers = players.filter((player) => {
     if (favoritesOnly) {
       if (!favorites.has(player.slug)) return false;
     } else if (status !== "all" && status !== player.status) return false;
-    const matchesName = normalizeSearchText(player.name + " " + (player.destination ?? "")).includes(normalizedQuery)
+    const text = normalize([player.name, playerKana[player.slug], player.destination].join(" "));
+    const matchesName = words.every(word => text.includes(word))
       || (player.squadNumber !== null && String(player.squadNumber) === normalizedQuery.replace(/^#/, ""));
     const matchesPosition =
       positionFilter === "all" || player.positionGroup === positionFilter;
@@ -128,7 +128,7 @@ export function PlayerCatalog({ players }: PlayerCatalogProps) {
               type="search"
               value={query}
               onChange={(event) => updateFilters("q", event.target.value)}
-              placeholder="例: Palmer、10、コモ"
+              placeholder="例: パーマー、Palmer、10、コモ"
               className="mt-2 block w-full rounded-lg border border-white/15 bg-slate-950 px-4 py-3 text-base text-white placeholder:text-slate-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-300"
             />
           </div>
