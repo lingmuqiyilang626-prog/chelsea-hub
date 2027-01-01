@@ -1,3 +1,4 @@
+import { playerKana } from "@/data/player-kana";
 import { pageMeta } from "@/lib/seo";
 import { Directory } from "@/components/directory";
 import { legends } from "@/data/legends";
@@ -14,10 +15,10 @@ export default async function LineupPage() {
   const pool = [
     ...players.map(p => ({
       id: p.slug, name: p.name, group: p.statusLabel, role: roles[p.positionGroup],
-      keywords: p.squadNumber?.toString() ?? "",
+      kana: playerKana[p.slug] ?? "", squadNumber: p.squadNumber,
     })),
     ...legends.map(([name, kana, role, , , source]) => ({
-      id: "legend:" + source, name, role, keywords: kana, group: "歴代選手",
+      id: "legend:" + source, name, role, kana, squadNumber: null, group: "歴代選手",
     })),
   ];
   return (

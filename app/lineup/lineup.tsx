@@ -2,6 +2,7 @@
 
 import { useRef, useState, useSyncExternalStore } from "react";
 
+import { normalize } from "@/lib/search";
 import { exportLineup } from "./export";
 
 const shapes = [
@@ -17,7 +18,7 @@ const presets = [
   { title: "中盤重視", shape: "4-2-3-1", names: ["Petr Čech", "Ashley Cole", "John Terry", "Ron Harris", "César Azpilicueta", "Dennis Wise", "N’Golo Kanté", "Eden Hazard", "Frank Lampard", "Gianfranco Zola", "Bobby Tambling"] },
 ];
 
-type Candidate = { id: string; name: string; role: string; group: string; keywords: string };
+type Candidate = { id: string; name: string; role: string; group: string; kana: string; squadNumber: number | null };
 type Team = { shape: string; ids: string[] };
 const baseKey = "chelsea-hub:lineup:v1";
 const empty = (): Team => ({ shape: "4-3-3", ids: Array(11).fill("") });
@@ -51,10 +52,6 @@ function restore(raw: string | null, pool: Candidate[]) {
   return empty();
 }
 
-function normalize(value: string) {
-  return value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f\s・’']/g, "");
-}
-
 export function Lineup({ pool }: { pool: Candidate[] }) {
   const [active, setActive] = useState(0);
   const key = active ? baseKey + ":" + active : baseKey;
@@ -74,8 +71,13 @@ export function Lineup({ pool }: { pool: Candidate[] }) {
   const positions = shape.rows.flat();
   const selected = team.ids.map(id => pool.find(p => p.id === id));
   const count = selected.filter(Boolean).length;
-  const matches = pool.filter(p => (!role || p.role === role) &&
-    normalize([p.name, p.keywords, p.group].join(" ")).includes(normalize(query)));
+  const term = normalize(query).replace(/\s+/g, "");
+  const number = term.match(/^#?(\d+)$/)?.[1];
+  const matches = pool.filter(p => {
+    if (role && p.role !== role) return false;
+    if (number) return p.squadNumber?.toString() === number;
+    return normalize([p.name, p.kana, p.group].join(" ")).replace(/\s+/g, "").includes(term);
+  });
 
   function edit(next: Team) {
     setDraft(next);
@@ -194,7 +196,7 @@ export function Lineup({ pool }: { pool: Candidate[] }) {
           <button className="min-h-11 px-2" onClick={() => dialog.current?.close()}>閉じる</button>
         </div>
         {selected[slot] && <button className="min-h-11 text-amber-200" onClick={() => assign("")}>{selected[slot]?.name} を外す</button>}
-        <input className="my-2 w-full rounded-lg bg-slate-800 p-3" aria-label="選手を検索" type="search" placeholder="選手名・背番号・歴代選手" value={query} onChange={e => setQuery(e.target.value)} />
+        <input className="my-2 w-full rounded-lg bg-slate-800 p-3" aria-label="選手を検索" type="search" placeholder="例：パーマー、#10、チェフ" value={query} onChange={e => setQuery(e.target.value)} />
         <div className="mb-2 flex gap-1">
           {["", "GK", "DF", "MF", "FW"].map(r => <button key={r} className="min-h-11 flex-1 rounded-lg text-sm aria-pressed:bg-blue-600" aria-pressed={role === r} onClick={() => setRole(r)}>{r || "全員"}</button>)}
         </div>
@@ -202,8 +204,8 @@ export function Lineup({ pool }: { pool: Candidate[] }) {
           {!matches.length && <p className="py-4">該当する選手がいません。</p>}
           {matches.map(p => (
             <button key={p.id} onClick={() => assign(p.id)} className="block w-full border-t border-white/10 px-2 py-3 text-left hover:bg-white/10">
-              {p.name}
-              <span className="block text-xs text-blue-200">{p.role} · {p.group} {team.ids.includes(p.id) && "· 配置済み"}</span>
+              {p.squadNumber !== null && `#${p.squadNumber} `}{p.name}
+              <span className="block text-xs text-blue-200">{p.kana && `${p.kana} · `}{p.role} · {p.group} {team.ids.includes(p.id) && "· 配置済み"}</span>
             </button>
           ))}
         </div>
